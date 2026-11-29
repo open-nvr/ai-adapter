@@ -9,6 +9,10 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.13] — 2026-11-29
+
+Released with OpenNVR 0.1.13. One adapter changed (`insightface`); every other image at `0.1.13` is built from the same adapter code as `0.1.12`. The Adapter SDK stays at 1.4.1.
+
 ### Fixed
 
 - **`insightface`: a model-pack download that fails at boot no longer
@@ -799,7 +803,8 @@ permits.
 
 ---
 
-[Unreleased]: https://github.com/open-nvr/ai-adapter/compare/v0.1.12...HEAD
+[Unreleased]: https://github.com/open-nvr/ai-adapter/compare/v0.1.13...HEAD
+[0.1.13]: https://github.com/open-nvr/ai-adapter/compare/v0.1.12...v0.1.13
 [0.1.12]: https://github.com/open-nvr/ai-adapter/compare/v0.1.11...v0.1.12
 [0.1.11]: https://github.com/open-nvr/ai-adapter/compare/v0.1.10...v0.1.11
 [0.1.4]: https://github.com/open-nvr/ai-adapter/compare/v0.1.3...v0.1.4
