@@ -137,6 +137,12 @@ jobs:
             dockerfile_dir: blip
             port: 9006
             expected_task: scene_caption
+          # YuNet + SFace: both models are inside the image, so this one
+          # boots to ``ok`` with no download.
+          - adapter: sface
+            dockerfile_dir: sface
+            port: 9014
+            expected_task: face_detection
     steps:
       - uses: actions/checkout@v4
 

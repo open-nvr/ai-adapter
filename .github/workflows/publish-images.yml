@@ -171,6 +171,12 @@ jobs:
           - { dir: whisper,        image: whisper-adapter,        port: 9003, platforms: "linux/amd64,linux/arm64" }
           - { dir: fast_plate_ocr, image: fast-plate-ocr-adapter, port: 9004, platforms: "linux/amd64,linux/arm64" }
           - { dir: insightface,    image: insightface-adapter,    port: 9005, platforms: "linux/amd64,linux/arm64" }
+          # Face recognition on YuNet + SFace (OpenCV Zoo, MIT and
+          # Apache-2.0): the same tasks and /faces routes as insightface,
+          # on models that may be used commercially. CPU only through
+          # OpenCV, so there is no -intel or -qualcomm flavour. The two
+          # models (39 MB) are BAKED IN and checksum-verified, no egress.
+          - { dir: sface,          image: sface-adapter,          port: 9014, platforms: "linux/amd64,linux/arm64" }
           - { dir: blip,           image: blip-adapter,           port: 9006, platforms: "linux/amd64,linux/arm64" }
           - { dir: bytetrack,      image: bytetrack-adapter,      port: 9007, platforms: "linux/amd64,linux/arm64" }
           # Moondream2 vision-language model — VQA + captioning (drop-in for the
