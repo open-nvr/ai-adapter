@@ -92,6 +92,7 @@ ai-adapter/
 │   ├── parakeet/             Speech-to-text — Parakeet TDT 0.6B v3 via onnx-asr; the CPU default (WER 1.4 % vs whisper base.en 3.3 %, 5× faster)
 │   ├── fast_plate_ocr/       License-plate recognition
 │   ├── insightface/          Face detection + recognition with REST face DB
+│   ├── sface/                Face detection + recognition on YuNet + SFace — models free for commercial use
 │   ├── blip/                 Scene captioning — used by the camera-agent
 │   ├── vlm/                  Open-vocabulary detection — OWL-ViT v2, detects free-text queries ("red truck")
 │   ├── yolo_pose/            Human pose — COCO-17 body keypoints per person, ONNX, CPU-first
@@ -197,7 +198,7 @@ Apple Silicon Mac or a Raspberry Pi 5 pulls a native image with no
 
 | Adapter images | amd64 | arm64 |
 |---|:---:|:---:|
-| `yolov8`, `piper`, `whisper`, `fast-plate-ocr`, `insightface`, `blip`, `bytetrack`, `moondream`, `voice`, `ollamavlm`, `yolo-pose`, `package-detection`, `clip`, `text-embed`, `open-vocab`, `parakeet` | ✓ | ✓ |
+| `yolov8`, `piper`, `whisper`, `fast-plate-ocr`, `insightface`, `sface`, `blip`, `bytetrack`, `moondream`, `voice`, `ollamavlm`, `yolo-pose`, `package-detection`, `clip`, `text-embed`, `open-vocab`, `parakeet` | ✓ | ✓ |
 | `litertlm` (Gemma on the Qualcomm Hexagon NPU, `-qualcomm` tag only) | | ✓ |
 
 (The former amd64-only pair — `llamacpp` and `smolvlm`, blocked on
