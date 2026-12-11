@@ -9,6 +9,33 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.13] — 2026-12-11
+
+Released with OpenNVR 0.1.13. One new adapter (`sface`) and one fix (`insightface`); every other image at `0.1.13` is built from the same adapter code as `0.1.12`. The Adapter SDK stays at 1.4.1.
+
+### Added
+
+- **`sface`: a face recognition adapter that may be used commercially at
+  no cost** (`sface-recognition`, port 9014, image `sface-adapter`). It
+  runs YuNet (MIT) and SFace (Apache-2.0) from the OpenCV Zoo on CPU; the
+  `insightface` adapter's `buffalo_l` models are licensed for
+  non-commercial research only.
+  - Same four tasks (`face_detection`, `face_recognition`,
+    `face_embedding`, `face_identify`) and the same `/faces` routes as
+    `insightface`.
+  - The two cannot share a face database: SFace templates are 128
+    numbers, `buffalo_l` templates 512. The adapter refuses to start on
+    a database that holds templates of another size.
+  - Default match threshold 0.43. OpenCV's published 0.363 is tuned for
+    comparing two photos; against 100 enrolled people it named 16 to
+    19 % of strangers in our test, and 0.43 brings that to about 1 in
+    100.
+  - On LFW, at 32 px face width and above it names 98 to 99.7 % of
+    enrolled people correctly (`buffalo_l`: 100 %); below 32 px it falls
+    behind `buffalo_l` with its 1280 detector. LFW is press photos, so
+    real cameras will give lower figures for both.
+  - `scripts/face_model_compare.py` compares the two adapters.
+
 ### Fixed
 
 - **`insightface`: a model-pack download that fails at boot no longer
@@ -799,7 +826,8 @@ permits.
 
 ---
 
-[Unreleased]: https://github.com/open-nvr/ai-adapter/compare/v0.1.12...HEAD
+[Unreleased]: https://github.com/open-nvr/ai-adapter/compare/v0.1.13...HEAD
+[0.1.13]: https://github.com/open-nvr/ai-adapter/compare/v0.1.12...v0.1.13
 [0.1.12]: https://github.com/open-nvr/ai-adapter/compare/v0.1.11...v0.1.12
 [0.1.11]: https://github.com/open-nvr/ai-adapter/compare/v0.1.10...v0.1.11
 [0.1.4]: https://github.com/open-nvr/ai-adapter/compare/v0.1.3...v0.1.4
