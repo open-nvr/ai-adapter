@@ -9,6 +9,18 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **`movenet`: a body-point adapter that may be used commercially at no
+  cost** (`movenet-pose-estimation`, port 9015, image `movenet-adapter`).
+  It runs Google's MoveNet (Apache-2.0) on the CPU through LiteRT and
+  answers `pose_estimation` with the `yolo-pose` adapter's result shape.
+  MoveNet reads one person per crop and finds nobody by itself: the
+  caller sends the person boxes (`boxes`, in pixels or as fractions of
+  the picture), at most 16 a picture. The model is inside the image and
+  checksum-verified. Measured speed is in the adapter's README; accuracy
+  has not been measured by us.
+
 ## [0.1.13] — 2026-12-11
 
 Released with OpenNVR 0.1.13. One new adapter (`sface`) and one fix (`insightface`); every other image at `0.1.13` is built from the same adapter code as `0.1.12`. The Adapter SDK stays at 1.4.1.

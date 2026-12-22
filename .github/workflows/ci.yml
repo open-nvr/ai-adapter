@@ -143,6 +143,12 @@ jobs:
             dockerfile_dir: sface
             port: 9014
             expected_task: face_detection
+          # MoveNet: the model is inside the image, so this one also
+          # boots to ``ok`` with no download.
+          - adapter: movenet
+            dockerfile_dir: movenet
+            port: 9015
+            expected_task: pose_estimation
     steps:
       - uses: actions/checkout@v4
 
