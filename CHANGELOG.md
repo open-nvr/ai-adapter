@@ -9,6 +9,17 @@ the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- **The `indian-plates-v1` plate reader has a stated licence:
+  AGPL-3.0-or-later.** The weights OpenNVR fine-tuned for Indian plates
+  (baked into the `fast-plate-ocr` image since 0.1.9, off by default)
+  carried no licence statement. They are licensed like the rest of
+  OpenNVR, with a commercial licence available from contact@opennvr.org
+  for a product that cannot ship AGPL. The file and its checksum are
+  unchanged. The stock `fast-plate-ocr` models are not ours and keep
+  their own terms.
+
 ## [0.1.14] — 2026-12-25
 
 Released with OpenNVR 0.1.14. One new adapter (`movenet`); every other image at `0.1.14` is built from the same adapter code as `0.1.13`. The Adapter SDK stays at 1.4.1.
